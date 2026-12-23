@@ -1,0 +1,151 @@
+# Standalone n8n node repo CI — cloned from deploy/templates/app.github-workflow.yml
+# by .github/scripts/mirror-n8n.sh (monorepo source: n8n-nodes-ignite/).
+# Build, pack and publish a GitHub release. Every job runs on leaseweb only.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "26.15.1"
+  NPM_VERSION: "12.2.3"
+
+jobs:
+  build:
+    name: Build & pack
+    runs-on: leaseweb
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Pin npm
+        run: npm install -g "npm@${NPM_VERSION}"
+
+      - name: Install dependencies
+        # n8n-workflow is a peer dependency supplied by the n8n host; the
+        # package ships its own compile-time declarations, so the release
+        # build does not install the peer here.
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --omit=peer
+          else
+            npm install --omit=peer
+          fi
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify package contents
+        run: |
+          test -f dist/index.js
+          test -f dist/generated/user-catalog.json -o -f dist/generated/admin-catalog.json
+          node -e "const p=require('./package.json'); if(!p.n8n||!Array.isArray(p.n8n.nodes)||!p.n8n.nodes.length) process.exit(1); for (const f of [...p.n8n.nodes, ...p.n8n.credentials]) { if (!require('fs').existsSync(f)) throw new Error('missing '+f); }"
+          npm pack --dry-run
+
+      - name: Pack release tarball
+        run: |
+          mkdir -p release-upload
+          npm pack --pack-destination release-upload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ignite-n8n-dist
+          path: dist
+          retention-days: 5
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ignite-n8n-package
+          path: release-upload/*.tgz
+          retention-days: 5
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: leaseweb
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Download packed tarball
+        uses: actions/download-artifact@v4
+        with:
+          name: ignite-n8n-package
+          path: release-upload
+
+      - name: Download compiled dist
+        uses: actions/download-artifact@v4
+        with:
+          name: ignite-n8n-dist
+          path: dist
+
+      - name: Resolve version
+        id: meta
+        run: |
+          VERSION="$(node -p "require('./package.json').version.replace(/^v/i, '')")"
+          TAG="v${VERSION}-${GITHUB_RUN_NUMBER}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "name=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
+
+      - name: Create dist and source archives
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          NAME: ${{ steps.meta.outputs.name }}
+        run: |
+          PREFIX="${NAME}-${VERSION}"
+          tar -czf "release-upload/${PREFIX}-dist.tar.gz" package.json README.md LICENSE.md dist
+          git archive --format=tar.gz --prefix="${PREFIX}/" \
+            -o "release-upload/${PREFIX}-source-${GITHUB_SHA:0:7}.tar.gz" HEAD
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }} (build ${{ github.run_number }})"
+          generate_release_notes: true
+          make_latest: true
+          overwrite_files: true
+          files: release-upload/*
+          body: |
+            Automatischer Release von **${{ steps.meta.outputs.name }}**.
+
+            | | |
+            |---|---|
+            | Version | `${{ steps.meta.outputs.version }}` |
+            | Build | `${{ github.run_number }}` |
+            | Commit | `${{ github.sha }}` |
+            | Workflow | [#${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) |
+
+            ### Downloads
+
+            | Datei | Beschreibung |
+            |---|---|
+            | `*.tgz` | n8n-Community-Node-Paket (`npm install ./<datei>.tgz` / n8n Community Nodes) |
+            | `*-dist.tar.gz` | Kompiliertes `dist/`, `README.md`, `LICENSE.md`, `package.json` |
+            | `*-source-*.tar.gz` | Quellstand dieses Repositories |
