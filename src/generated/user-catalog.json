@@ -191,6 +191,24 @@
           "hasBody": false
         },
         {
+          "id": "POST /public/invoice-recipient/confirm",
+          "name": "POST /public/invoice-recipient/confirm",
+          "method": "POST",
+          "path": "/public/invoice-recipient/confirm",
+          "description": "Create or perform Public / Invoice Recipient / Confirm.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "GET /public/knowledge-base",
+          "name": "GET /public/knowledge-base",
+          "method": "GET",
+          "path": "/public/knowledge-base",
+          "description": "Get Public / Knowledge Base.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
           "id": "GET /public/legal/[doc]",
           "name": "GET /public/legal/[doc]",
           "method": "GET",
@@ -202,11 +220,47 @@
           "hasBody": false
         },
         {
+          "id": "GET /public/looking-glass",
+          "name": "GET /public/looking-glass",
+          "method": "GET",
+          "path": "/public/looking-glass",
+          "description": "Get Public / Looking Glass.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "POST /public/looking-glass",
+          "name": "POST /public/looking-glass",
+          "method": "POST",
+          "path": "/public/looking-glass",
+          "description": "Create or perform Public / Looking Glass.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
           "id": "GET /public/navigation",
           "name": "GET /public/navigation",
           "method": "GET",
           "path": "/public/navigation",
           "description": "Get navbar/navigation configuration for frontend display. Supports ?lang= for localization.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /public/offer-rounds",
+          "name": "GET /public/offer-rounds",
+          "method": "GET",
+          "path": "/public/offer-rounds",
+          "description": "Get Public / Offer Rounds.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /public/platform-stats",
+          "name": "GET /public/platform-stats",
+          "method": "GET",
+          "path": "/public/platform-stats",
+          "description": "Get Public / Platform Stats.",
           "pathParams": [],
           "hasBody": false
         },
@@ -238,6 +292,15 @@
           "description": "Create or perform Public / Report Minor.",
           "pathParams": [],
           "hasBody": true
+        },
+        {
+          "id": "GET /public/reseller-program",
+          "name": "GET /public/reseller-program",
+          "method": "GET",
+          "path": "/public/reseller-program",
+          "description": "Get Public / Reseller Program.",
+          "pathParams": [],
+          "hasBody": false
         },
         {
           "id": "GET /public/reviews",
@@ -312,6 +375,15 @@
           "hasBody": true
         },
         {
+          "id": "GET /public/status",
+          "name": "GET /public/status",
+          "method": "GET",
+          "path": "/public/status",
+          "description": "Get Public / Status.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
           "id": "GET /public/support-hours",
           "name": "GET /public/support-hours",
           "method": "GET",
@@ -344,6 +416,15 @@
           "method": "GET",
           "path": "/public/tenant",
           "description": "Get Public / Tenant.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /public/trial-products",
+          "name": "GET /public/trial-products",
+          "method": "GET",
+          "path": "/public/trial-products",
+          "description": "Get Public / Trial Products.",
           "pathParams": [],
           "hasBody": false
         },
@@ -1125,6 +1206,24 @@
           "hasBody": false
         },
         {
+          "id": "GET /user/invoice-recipient",
+          "name": "GET /user/invoice-recipient",
+          "method": "GET",
+          "path": "/user/invoice-recipient",
+          "description": "Get User / Invoice Recipient.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "PATCH /user/invoice-recipient",
+          "name": "PATCH /user/invoice-recipient",
+          "method": "PATCH",
+          "path": "/user/invoice-recipient",
+          "description": "Update User / Invoice Recipient.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
           "id": "GET /user/monthly-offers",
           "name": "GET /user/monthly-offers",
           "method": "GET",
@@ -1489,6 +1588,109 @@
       "name": "Services",
       "description": "Service lifecycle, console, power actions, files, billing, and runtime management.",
       "operations": [
+        {
+          "id": "GET /game-nodes",
+          "name": "GET /game-nodes",
+          "method": "GET",
+          "path": "/game-nodes",
+          "description": "Get Game Nodes.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "POST /game-nodes",
+          "name": "POST /game-nodes",
+          "method": "POST",
+          "path": "/game-nodes",
+          "description": "Create or perform Game Nodes.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "DELETE /game-nodes/[id]",
+          "name": "DELETE /game-nodes/[id]",
+          "method": "DELETE",
+          "path": "/game-nodes/[id]",
+          "description": "Delete Game Nodes / ID.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "POST /game-nodes/[id]/servers",
+          "name": "POST /game-nodes/[id]/servers",
+          "method": "POST",
+          "path": "/game-nodes/[id]/servers",
+          "description": "Create or perform Game Nodes / ID / Servers.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "DELETE /game-nodes/[id]/servers/[serverId]",
+          "name": "DELETE /game-nodes/[id]/servers/[serverId]",
+          "method": "DELETE",
+          "path": "/game-nodes/[id]/servers/[serverId]",
+          "description": "Delete Game Nodes / ID / Servers / ServerId.",
+          "pathParams": [
+            "id",
+            "serverId"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "POST /game-nodes/[id]/setup",
+          "name": "POST /game-nodes/[id]/setup",
+          "method": "POST",
+          "path": "/game-nodes/[id]/setup",
+          "description": "Create or perform Game Nodes / ID / Setup.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "GET /game-nodes/agent/[action]",
+          "name": "GET /game-nodes/agent/[action]",
+          "method": "GET",
+          "path": "/game-nodes/agent/[action]",
+          "description": "Get Game Nodes / Agent / Action.",
+          "pathParams": [
+            "action"
+          ],
+          "hasBody": false
+        },
+        {
+          "id": "POST /game-nodes/agent/[action]",
+          "name": "POST /game-nodes/agent/[action]",
+          "method": "POST",
+          "path": "/game-nodes/agent/[action]",
+          "description": "Create or perform Game Nodes / Agent / Action.",
+          "pathParams": [
+            "action"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "POST /game-nodes/password",
+          "name": "POST /game-nodes/password",
+          "method": "POST",
+          "path": "/game-nodes/password",
+          "description": "Create or perform Game Nodes / Password.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "GET /game-nodes/templates",
+          "name": "GET /game-nodes/templates",
+          "method": "GET",
+          "path": "/game-nodes/templates",
+          "description": "Get Game Nodes / Templates.",
+          "pathParams": [],
+          "hasBody": false
+        },
         {
           "id": "GET /services",
           "name": "GET /services",
@@ -3198,6 +3400,75 @@
           "hasBody": false
         },
         {
+          "id": "GET /services/[id]/wireguard",
+          "name": "GET /services/[id]/wireguard",
+          "method": "GET",
+          "path": "/services/[id]/wireguard",
+          "description": "Get Services / ID / Wireguard.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": false
+        },
+        {
+          "id": "PATCH /services/[id]/wireguard",
+          "name": "PATCH /services/[id]/wireguard",
+          "method": "PATCH",
+          "path": "/services/[id]/wireguard",
+          "description": "Update Services / ID / Wireguard.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "POST /services/[id]/wireguard/devices",
+          "name": "POST /services/[id]/wireguard/devices",
+          "method": "POST",
+          "path": "/services/[id]/wireguard/devices",
+          "description": "Create or perform Services / ID / Wireguard / Devices.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "DELETE /services/[id]/wireguard/devices/[deviceId]",
+          "name": "DELETE /services/[id]/wireguard/devices/[deviceId]",
+          "method": "DELETE",
+          "path": "/services/[id]/wireguard/devices/[deviceId]",
+          "description": "Delete Services / ID / Wireguard / Devices / DeviceId.",
+          "pathParams": [
+            "id",
+            "deviceId"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "PATCH /services/[id]/wireguard/devices/[deviceId]",
+          "name": "PATCH /services/[id]/wireguard/devices/[deviceId]",
+          "method": "PATCH",
+          "path": "/services/[id]/wireguard/devices/[deviceId]",
+          "description": "Update Services / ID / Wireguard / Devices / DeviceId.",
+          "pathParams": [
+            "id",
+            "deviceId"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "GET /services/[id]/wireguard/devices/[deviceId]/config",
+          "name": "GET /services/[id]/wireguard/devices/[deviceId]/config",
+          "method": "GET",
+          "path": "/services/[id]/wireguard/devices/[deviceId]/config",
+          "description": "Get Services / ID / Wireguard / Devices / DeviceId / Config.",
+          "pathParams": [
+            "id",
+            "deviceId"
+          ],
+          "hasBody": false
+        },
+        {
           "id": "GET /services/maintenance-notifications",
           "name": "GET /services/maintenance-notifications",
           "method": "GET",
@@ -3331,6 +3602,135 @@
           "hasBody": true
         },
         {
+          "id": "GET /account/reseller",
+          "name": "GET /account/reseller",
+          "method": "GET",
+          "path": "/account/reseller",
+          "description": "Get Account / Reseller.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "POST /account/reseller",
+          "name": "POST /account/reseller",
+          "method": "POST",
+          "path": "/account/reseller",
+          "description": "Create or perform Account / Reseller.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "PUT /account/reseller/assignments",
+          "name": "PUT /account/reseller/assignments",
+          "method": "PUT",
+          "path": "/account/reseller/assignments",
+          "description": "Replace or update Account / Reseller / Assignments.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "GET /account/reseller/customers",
+          "name": "GET /account/reseller/customers",
+          "method": "GET",
+          "path": "/account/reseller/customers",
+          "description": "Get Account / Reseller / Customers.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "POST /account/reseller/customers",
+          "name": "POST /account/reseller/customers",
+          "method": "POST",
+          "path": "/account/reseller/customers",
+          "description": "Create or perform Account / Reseller / Customers.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "DELETE /account/reseller/customers/[id]",
+          "name": "DELETE /account/reseller/customers/[id]",
+          "method": "DELETE",
+          "path": "/account/reseller/customers/[id]",
+          "description": "Delete Account / Reseller / Customers / ID.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "PATCH /account/reseller/customers/[id]",
+          "name": "PATCH /account/reseller/customers/[id]",
+          "method": "PATCH",
+          "path": "/account/reseller/customers/[id]",
+          "description": "Update Account / Reseller / Customers / ID.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "GET /account/trials",
+          "name": "GET /account/trials",
+          "method": "GET",
+          "path": "/account/trials",
+          "description": "Get Account / Trials.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "POST /account/trials",
+          "name": "POST /account/trials",
+          "method": "POST",
+          "path": "/account/trials",
+          "description": "Create or perform Account / Trials.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "DELETE /account/trials/[id]",
+          "name": "DELETE /account/trials/[id]",
+          "method": "DELETE",
+          "path": "/account/trials/[id]",
+          "description": "Delete Account / Trials / ID.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "GET /account/trials/[id]",
+          "name": "GET /account/trials/[id]",
+          "method": "GET",
+          "path": "/account/trials/[id]",
+          "description": "Get Account / Trials / ID.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": false
+        },
+        {
+          "id": "POST /account/trials/[id]/extend",
+          "name": "POST /account/trials/[id]/extend",
+          "method": "POST",
+          "path": "/account/trials/[id]/extend",
+          "description": "Create or perform Account / Trials / ID / Extend.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "POST /account/trials/[id]/keep",
+          "name": "POST /account/trials/[id]/keep",
+          "method": "POST",
+          "path": "/account/trials/[id]/keep",
+          "description": "Create or perform Account / Trials / ID / Keep.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
           "id": "GET /balance/auto-topup",
           "name": "GET /balance/auto-topup",
           "method": "GET",
@@ -3369,6 +3769,53 @@
             "id"
           ],
           "hasBody": true
+        },
+        {
+          "id": "GET /balance/spending",
+          "name": "GET /balance/spending",
+          "method": "GET",
+          "path": "/balance/spending",
+          "description": "Get Balance / Spending.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /balance/statement",
+          "name": "GET /balance/statement",
+          "method": "GET",
+          "path": "/balance/statement",
+          "description": "Get Balance / Statement.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /balance/topup-options",
+          "name": "GET /balance/topup-options",
+          "method": "GET",
+          "path": "/balance/topup-options",
+          "description": "Get Balance / Topup Options.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /balance/transactions",
+          "name": "GET /balance/transactions",
+          "method": "GET",
+          "path": "/balance/transactions",
+          "description": "Get Balance / Transactions.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /balance/transactions/[id]/document",
+          "name": "GET /balance/transactions/[id]/document",
+          "method": "GET",
+          "path": "/balance/transactions/[id]/document",
+          "description": "Get Balance / Transactions / ID / Document.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": false
         },
         {
           "id": "GET /invoices",
@@ -3449,6 +3896,17 @@
           "method": "GET",
           "path": "/invoices/[id]/dunning-document",
           "description": "Get Invoices / ID / Dunning Document.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": false
+        },
+        {
+          "id": "GET /invoices/[id]/e-invoice",
+          "name": "GET /invoices/[id]/e-invoice",
+          "method": "GET",
+          "path": "/invoices/[id]/e-invoice",
+          "description": "Get Invoices / ID / E Invoice.",
           "pathParams": [
             "id"
           ],
@@ -5771,11 +6229,29 @@
           "hasBody": true
         },
         {
+          "id": "GET /account/consents",
+          "name": "GET /account/consents",
+          "method": "GET",
+          "path": "/account/consents",
+          "description": "Get Account / Consents.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
           "id": "GET /account/contract-partner",
           "name": "GET /account/contract-partner",
           "method": "GET",
           "path": "/account/contract-partner",
           "description": "Get Account / Contract Partner.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /account/credit-notes",
+          "name": "GET /account/credit-notes",
+          "method": "GET",
+          "path": "/account/credit-notes",
+          "description": "Get Account / Credit Notes.",
           "pathParams": [],
           "hasBody": false
         },
@@ -5803,6 +6279,15 @@
           "method": "GET",
           "path": "/account/legal-documents",
           "description": "Get Account / Legal Documents.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /account/season-badges",
+          "name": "GET /account/season-badges",
+          "method": "GET",
+          "path": "/account/season-badges",
+          "description": "Get Account / Season Badges.",
           "pathParams": [],
           "hasBody": false
         },
@@ -8666,9 +9151,31 @@
           "description": "Get Websites / Fonts.",
           "pathParams": [],
           "hasBody": false
+        },
+        {
+          "id": "GET /wireguard/agent/[action]",
+          "name": "GET /wireguard/agent/[action]",
+          "method": "GET",
+          "path": "/wireguard/agent/[action]",
+          "description": "Get Wireguard / Agent / Action.",
+          "pathParams": [
+            "action"
+          ],
+          "hasBody": false
+        },
+        {
+          "id": "POST /wireguard/agent/[action]",
+          "name": "POST /wireguard/agent/[action]",
+          "method": "POST",
+          "path": "/wireguard/agent/[action]",
+          "description": "Create or perform Wireguard / Agent / Action.",
+          "pathParams": [
+            "action"
+          ],
+          "hasBody": true
         }
       ]
     }
   ],
-  "total": 831
+  "total": 882
 }
