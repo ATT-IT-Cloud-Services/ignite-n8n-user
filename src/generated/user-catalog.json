@@ -3602,73 +3602,6 @@
           "hasBody": true
         },
         {
-          "id": "GET /account/reseller",
-          "name": "GET /account/reseller",
-          "method": "GET",
-          "path": "/account/reseller",
-          "description": "Get Account / Reseller.",
-          "pathParams": [],
-          "hasBody": false
-        },
-        {
-          "id": "POST /account/reseller",
-          "name": "POST /account/reseller",
-          "method": "POST",
-          "path": "/account/reseller",
-          "description": "Create or perform Account / Reseller.",
-          "pathParams": [],
-          "hasBody": true
-        },
-        {
-          "id": "PUT /account/reseller/assignments",
-          "name": "PUT /account/reseller/assignments",
-          "method": "PUT",
-          "path": "/account/reseller/assignments",
-          "description": "Replace or update Account / Reseller / Assignments.",
-          "pathParams": [],
-          "hasBody": true
-        },
-        {
-          "id": "GET /account/reseller/customers",
-          "name": "GET /account/reseller/customers",
-          "method": "GET",
-          "path": "/account/reseller/customers",
-          "description": "Get Account / Reseller / Customers.",
-          "pathParams": [],
-          "hasBody": false
-        },
-        {
-          "id": "POST /account/reseller/customers",
-          "name": "POST /account/reseller/customers",
-          "method": "POST",
-          "path": "/account/reseller/customers",
-          "description": "Create or perform Account / Reseller / Customers.",
-          "pathParams": [],
-          "hasBody": true
-        },
-        {
-          "id": "DELETE /account/reseller/customers/[id]",
-          "name": "DELETE /account/reseller/customers/[id]",
-          "method": "DELETE",
-          "path": "/account/reseller/customers/[id]",
-          "description": "Delete Account / Reseller / Customers / ID.",
-          "pathParams": [
-            "id"
-          ],
-          "hasBody": true
-        },
-        {
-          "id": "PATCH /account/reseller/customers/[id]",
-          "name": "PATCH /account/reseller/customers/[id]",
-          "method": "PATCH",
-          "path": "/account/reseller/customers/[id]",
-          "description": "Update Account / Reseller / Customers / ID.",
-          "pathParams": [
-            "id"
-          ],
-          "hasBody": true
-        },
-        {
           "id": "GET /account/trials",
           "name": "GET /account/trials",
           "method": "GET",
@@ -3951,6 +3884,107 @@
           "method": "GET",
           "path": "/invoices/download-all",
           "description": "Download all user's Lexware invoice PDFs as a ZIP archive.",
+          "pathParams": [],
+          "hasBody": false
+        }
+      ]
+    },
+    {
+      "id": "reseller",
+      "name": "Reseller",
+      "description": "Reseller program: own prices, revenue, end customers and their services.",
+      "operations": [
+        {
+          "id": "GET /account/reseller",
+          "name": "GET /account/reseller",
+          "method": "GET",
+          "path": "/account/reseller",
+          "description": "Get Account / Reseller.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "PATCH /account/reseller",
+          "name": "PATCH /account/reseller",
+          "method": "PATCH",
+          "path": "/account/reseller",
+          "description": "Update Account / Reseller.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "POST /account/reseller",
+          "name": "POST /account/reseller",
+          "method": "POST",
+          "path": "/account/reseller",
+          "description": "Create or perform Account / Reseller.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "PUT /account/reseller/assignments",
+          "name": "PUT /account/reseller/assignments",
+          "method": "PUT",
+          "path": "/account/reseller/assignments",
+          "description": "Replace or update Account / Reseller / Assignments.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "GET /account/reseller/customers",
+          "name": "GET /account/reseller/customers",
+          "method": "GET",
+          "path": "/account/reseller/customers",
+          "description": "Get Account / Reseller / Customers.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "POST /account/reseller/customers",
+          "name": "POST /account/reseller/customers",
+          "method": "POST",
+          "path": "/account/reseller/customers",
+          "description": "Create or perform Account / Reseller / Customers.",
+          "pathParams": [],
+          "hasBody": true
+        },
+        {
+          "id": "DELETE /account/reseller/customers/[id]",
+          "name": "DELETE /account/reseller/customers/[id]",
+          "method": "DELETE",
+          "path": "/account/reseller/customers/[id]",
+          "description": "Delete Account / Reseller / Customers / ID.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "PATCH /account/reseller/customers/[id]",
+          "name": "PATCH /account/reseller/customers/[id]",
+          "method": "PATCH",
+          "path": "/account/reseller/customers/[id]",
+          "description": "Update Account / Reseller / Customers / ID.",
+          "pathParams": [
+            "id"
+          ],
+          "hasBody": true
+        },
+        {
+          "id": "GET /account/reseller/prices",
+          "name": "GET /account/reseller/prices",
+          "method": "GET",
+          "path": "/account/reseller/prices",
+          "description": "Get Account / Reseller / Prices.",
+          "pathParams": [],
+          "hasBody": false
+        },
+        {
+          "id": "GET /account/reseller/revenue",
+          "name": "GET /account/reseller/revenue",
+          "method": "GET",
+          "path": "/account/reseller/revenue",
+          "description": "Get Account / Reseller / Revenue.",
           "pathParams": [],
           "hasBody": false
         }
@@ -9177,5 +9211,5 @@
       ]
     }
   ],
-  "total": 882
+  "total": 885
 }
